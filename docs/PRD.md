@@ -83,8 +83,8 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 - **Contents:** final score; Goals with Half and time; each kid's goals, assists and Shifts; Saves.
 - **Editing:** any Goal's scorer, assists or team can be changed, or the Goal deleted.
 - **Copy for Sheets** buttons (tab-separated text, pasted at the first empty row):
-  - **Games:** `Game # | Date | Opponent | Home/Away | Location`, with **Saves** and **Opp Saves** copied separately (see Sheet changes).
-  - **Goals:** `Game # | Period (1st/2nd) | Team (Us/Them) | Scorer | Assist 1 | Assist 2 | Time`.
+  - **Games:** `Game # | Date | Opponent | Home/Away | Location | Saves | Opp Saves` (columns A–G).
+  - **Goals:** `Game # | Period (1st/2nd) | Team (Us/Them) | Scorer | Assist 1 | Assist 2 | Time` (columns A–G).
   - **Attendance:** one value per roster player in roster order: `1` (Skater), `G` (Goalie) or blank.
 
 ### 7. Data
@@ -92,11 +92,11 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 - **Recovery:** a Game in progress picks up exactly where it was after the app is reloaded or the phone is locked. The clock is calculated from timestamps.
 - **Backup:** Settings can export all data as JSON, and import it back.
 
-## Sheet changes (made by the coach)
-- **Goals tab:** add a **Time** column.
-- **Games tab:** add **Saves** and **Opp Saves** columns.
+## Sheet changes (made 2026-12-08)
+- **Goals tab:** **Time** inserted at column G (plain-text format), before Check (now H).
+- **Games tab:** **Saves** and **Opp Saves** inserted at columns F–G. Goals For, Goals Against and Result are now H–J.
 
-Exact column placement is decided once the sheet's formulas have been checked. Pasting must never overwrite a formula column.
+Every formula that referred to these tabs updated automatically. Pastes cover columns A–G only and never touch a formula column.
 
 ## Non-functional requirements
 - **Device:** iPhone Safari, installed as a home-screen web app (PWA).

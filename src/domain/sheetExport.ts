@@ -12,13 +12,10 @@ export function sheetDate(iso: string): string {
 
 const tsv = (rows: (string | number)[][]) => rows.map((r) => r.join('\t')).join('\n')
 
+/** Games tab A–G: Game # | Date | Opponent | Home/Away | Location | Saves | Opp Saves. */
 export function gamesRow(game: Game): string {
-  return tsv([[game.number, sheetDate(game.date), game.opponent, game.homeAway, game.location]])
-}
-
-export function savesRow(game: Game): string {
   const us = game.saves.filter((s) => s.team === 'us').length
-  return tsv([[us, game.saves.length - us]])
+  return tsv([[game.number, sheetDate(game.date), game.opponent, game.homeAway, game.location, us, game.saves.length - us]])
 }
 
 export function goalsRows(game: Game, roster: Player[]): string {

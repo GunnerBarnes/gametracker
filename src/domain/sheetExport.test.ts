@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { attendanceColumn, gamesRow, goalsRows, savesRow, sheetDate } from './sheetExport'
+import { attendanceColumn, gamesRow, goalsRows, sheetDate } from './sheetExport'
 import type { Game, Player } from './types'
 
 const roster: Player[] = [
@@ -22,8 +22,7 @@ const game: Game = {
 
 describe('sheet export', () => {
   it('formats dates like the sheet', () => expect(sheetDate('2026-12-05')).toBe('Dec 5, 2026'))
-  it('games row', () => expect(gamesRow(game)).toBe('13\tDec 12, 2026\tMethuen Mite 1\tAway\tMethuen'))
-  it('saves row', () => expect(savesRow(game)).toBe('2\t1'))
+  it('games row with saves', () => expect(gamesRow(game)).toBe('13\tDec 12, 2026\tMethuen Mite 1\tAway\tMethuen\t2\t1'))
   it('goals rows in game order', () =>
     expect(goalsRows(game, roster)).toBe('13\t1st\tUs\tAlex M.\tSam T.\t\t13:42\n13\t2nd\tThem\t\t\t\t10:00'))
   it('attendance column in roster order', () => expect(attendanceColumn(game, roster)).toBe('1\n\nG'))

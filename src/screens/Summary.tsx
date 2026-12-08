@@ -3,7 +3,7 @@ import type { Nav } from '../App'
 import * as clock from '../domain/clock'
 import * as act from '../domain/gameActions'
 import { shiftCounts, skatersOf } from '../domain/rotation'
-import { attendanceColumn, gamesRow, goalsRows, savesRow } from '../domain/sheetExport'
+import { attendanceColumn, gamesRow, goalsRows } from '../domain/sheetExport'
 import type { Game, Goal, PlayerId } from '../domain/types'
 import { useAppState } from '../store'
 import { CopyButton, Sheet, playerMap, updateGame } from '../ui'
@@ -76,8 +76,7 @@ export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
       <h2>Copy for Sheets</h2>
       <p className="small muted">Click the first empty cell in column A of each tab, then paste.</p>
       <div className="list">
-        <CopyButton label="Games tab" hint="Game # → Location" text={gamesRow(game)} />
-        <CopyButton label="Games tab: saves" hint="Paste into Saves / Opp Saves" text={savesRow(game)} />
+        <CopyButton label="Games tab" hint="Game # → Opp Saves" text={gamesRow(game)} />
         <CopyButton label="Goals tab" hint={`${game.goals.length} rows, Game # → Time`} text={goalsRows(game, roster)} />
         <CopyButton label="Attendance tab" hint={`Paste in the G${game.number} column, row 2`} text={attendanceColumn(game, roster)} />
       </div>
