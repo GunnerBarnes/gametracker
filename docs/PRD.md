@@ -88,7 +88,18 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
   - **Goals:** `Game # | Period (1st/2nd) | Team (Us/Them) | Scorer | Assist 1 | Assist 2 | Time` (columns A–G).
   - **Attendance:** one value per roster player in roster order: `1` (Skater), `G` (Goalie) or blank.
 
-### 7. Data
+### 7. Sheet sync
+- **How:** an Apps Script in the season sheet (`apps-script/Code.gs`), deployed as a web app that runs as the coach. Set up once by pasting its setup code (URL plus secret) into Settings. Guide: `apps-script/SETUP.md`.
+- **Sync to sheet** (Summary): writes the Games row (A–G), the Goals rows (A–G) and the game's Attendance column. Formula columns are never touched.
+- **Safe to repeat:** each sync replaces that Game #'s rows. The first sync asks before replacing rows the sheet already has for that Game #.
+- **The app is the master copy** of a synced game: fix it in the app and sync again.
+- **Names:** kids are matched by name against the sheet's Roster tab. Any unknown name blocks the whole sync and is reported.
+- **Load roster from sheet** (Roster): adds and updates kids, never removes any.
+- **Security:** the script ignores requests without the secret.
+- **Not yet:** an offline queue (sync needs signal). The Copy buttons remain as a backup.
+- **Code layout:** all calls to Google live in `src/sheetClient.ts`, so moving to Google sign-in and the Sheets API later replaces that file and the script only.
+
+### 8. Data
 - **Storage:** everything is stored on the phone. The app works with no signal.
 - **Recovery:** a Game in progress picks up exactly where it was after the app is reloaded or the phone is locked. The clock is calculated from timestamps.
 - **Backup:** Settings can export all data as JSON, and import it back.
@@ -109,6 +120,6 @@ Every formula that referred to these tabs updated automatically. Pastes cover co
 Penalties, shots on goal (other than Saves), syncing between several phones, other teams or seasons, sounds or vibration.
 
 ## After the MVP (in priority order)
-1. **Direct sync** to the Google Sheet through the Sheets API.
-2. **Sharing:** other coaches using the app for their own teams (more than one team, maybe more than one season).
+1. ~~Direct sync to the Google Sheet~~ (done, see 7).
+2. **Sharing / product:** other coaches using the app for their own teams, possibly paid. Needs its own design session: Google sign-in with the `drive.file` scope (app-created sheets) instead of a pasted script, a sheet template the app creates, and maybe a server for accounts and payments.
 3. **Ice-time analysis:** comparisons of the two Rotations across the season.

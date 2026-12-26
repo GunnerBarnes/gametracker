@@ -19,3 +19,7 @@ Pushing to `main` deploys to GitHub Pages.
 ## Install on iPhone
 
 Open the site in Safari, tap Share, then **Add to Home Screen**. Data is stored on the phone only. Use Settings → Export to back it up.
+
+## Sheet sync
+
+`apps-script/Code.gs` runs inside the season sheet and receives games from the app. Setup: [`apps-script/SETUP.md`](apps-script/SETUP.md).

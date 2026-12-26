@@ -79,11 +79,15 @@ export interface Game {
   clock: ClockState
   goals: Goal[]
   saves: Save[]
+  /** Wall-clock ms of the last successful sync to the season sheet. */
+  syncedAt?: number
 }
 
 export interface Settings {
   halfMinutes: number
   teamName: string
+  /** Apps Script web app that writes to the season sheet. */
+  sheetSync?: { url: string; secret: string }
 }
 
 export interface AppState {

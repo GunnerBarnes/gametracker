@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Nav } from '../App'
 import { newId, update, useAppState } from '../store'
+import { LoadRosterButton } from './SheetSync'
 
 /** Parse rows pasted from the sheet's Roster tab: "Jersey<TAB>Name[<TAB>Position]". */
 function parsePaste(text: string) {
@@ -29,7 +30,7 @@ export default function RosterScreen({ nav }: { nav: Nav }) {
         <h1>Roster</h1>
         <button className="link" onClick={() => nav({ name: 'home' })}>Done</button>
       </div>
-      <p className="small muted">Keep the same order and names as the sheet's Roster tab. Attendance is copied in this order.</p>
+      <p className="small muted">Use exactly the same names as the sheet's Roster tab: Sheet sync matches kids by name. Copy-paste Attendance also relies on the same order.</p>
 
       <div className="list">
         {roster.map((p, i) => (
@@ -61,6 +62,8 @@ export default function RosterScreen({ nav }: { nav: Nav }) {
         </button>
         <button className="grow ghost" onClick={() => setShowPaste(!showPaste)}>Paste from sheet</button>
       </div>
+
+      <LoadRosterButton />
 
       {showPaste && (
         <div className="card stack" style={{ marginTop: 12 }}>

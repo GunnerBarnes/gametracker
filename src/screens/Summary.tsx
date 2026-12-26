@@ -7,6 +7,7 @@ import { attendanceColumn, gamesRow, goalsRows } from '../domain/sheetExport'
 import type { Game, Goal, PlayerId } from '../domain/types'
 import { useAppState } from '../store'
 import { CopyButton, Sheet, playerMap, updateGame } from '../ui'
+import { SyncPanel } from './SheetSync'
 
 export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
   const { roster } = useAppState()
@@ -73,7 +74,10 @@ export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
         Goalie {name(game.goalie)}: {savesUs} saves, {s.them} goals against · Their goalie: {game.saves.length - savesUs} saves
       </p>
 
-      <h2>Copy for Sheets</h2>
+      <h2>Season sheet</h2>
+      <SyncPanel game={game} />
+
+      <h2>Copy for Sheets (backup)</h2>
       <p className="small muted">Click the first empty cell in column A of each tab, then paste.</p>
       <div className="list">
         <CopyButton label="Games tab" hint="Game # → Opp Saves" text={gamesRow(game)} />

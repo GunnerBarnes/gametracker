@@ -1,6 +1,7 @@
 import type { Nav } from '../App'
 import type { AppState } from '../domain/types'
 import { getState, replaceState, update, useAppState } from '../store'
+import { SheetSyncSettings } from './SheetSync'
 
 export default function SettingsScreen({ nav }: { nav: Nav }) {
   const { settings } = useAppState()
@@ -51,6 +52,9 @@ export default function SettingsScreen({ nav }: { nav: Nav }) {
           />
         </label>
       </div>
+
+      <h2>Sheet sync</h2>
+      <SheetSyncSettings />
 
       <h2>Backup</h2>
       <p className="small muted">Your data lives only on this phone. Export a backup now and then.</p>
