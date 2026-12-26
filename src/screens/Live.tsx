@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Nav } from '../App'
 import * as clock from '../domain/clock'
 import * as act from '../domain/gameActions'
-import { nextLineup, shiftCounts, skatersOf } from '../domain/rotation'
+import { nextLineup, shiftCounts, skatersOf, spotLabel } from '../domain/rotation'
 import type { ClockMark, Game, PlayerId } from '../domain/types'
 import { newId, useAppState } from '../store'
 import { Chip, Sheet, firstName, playerMap, updateGame, useNow, useWakeLock } from '../ui'
@@ -178,6 +178,10 @@ export default function Live({ nav, game }: { nav: Nav; game: Game }) {
             set((g) => (swap.which === 'now' ? act.swapOnIce(g, swap.id, on) : act.swapNext(g, swap.id, on)))
             setSwap(null)
           }}
+          onTrade={(other) => {
+            set((g) => act.swapSpots(g, swap.id, other))
+            setSwap(null)
+          }}
           onOut={() => {
             set((g) => act.markOut(g, swap.id))
             setSwap(null)
@@ -212,16 +216,31 @@ function SwapSheet(props: {
   counts: Record<PlayerId, number>
   onClose: () => void
   onSwap: (on: PlayerId) => void
+  onTrade: (other: PlayerId) => void
   onOut: () => void
 }) {
   const { game, swap, lineup, players, counts } = props
   const bench = skatersOf(game).filter((id) => !(id in game.out) && !lineup.includes(id))
   const name = players.get(swap.id)?.name ?? ''
+  const others = skatersOf(game).filter((id) => id !== swap.id && !(id in game.out))
+  const mySpot = spotLabel(game.rotation, swap.id)
+  const spot = (id: PlayerId) => {
+    const l = spotLabel(game.rotation, id)
+    return l === 'F' ? 'FLOATER' : l ?? undefined
+  }
   return (
     <Sheet title={`${name} · ${swap.which === 'now' ? 'on ice now' : 'next shift'}`} onClose={props.onClose}>
       <p className="small muted">Swap with (this shift only):</p>
       <div className="chips">
         {bench.map((id) => <Chip key={id} player={players.get(id)} badge={counts[id] ?? 0} onClick={() => props.onSwap(id)} />)}
+      </div>
+      <p className="small muted" style={{ marginTop: 16 }}>
+        Trade spots for the rest of the game{mySpot ? ` (${firstName(players.get(swap.id))} is ${mySpot === 'F' ? 'the Floater' : mySpot})` : ''}:
+      </p>
+      <div className="chips">
+        {others.map((id) => (
+          <Chip key={id} player={players.get(id)} slot={spot(id)} onClick={() => props.onTrade(id)} />
+        ))}
       </div>
       <button className="danger block" style={{ marginTop: 16 }} onClick={props.onOut}>
         Mark {name.split(' ')[0]} out of the game

@@ -45,7 +45,7 @@ One stint of four Skaters on the ice, nominally 2 minutes (about 12 per Half). I
 _Avoid_: Change, rotation
 
 **Rotation**:
-The rule chosen at game setup that decides which four Skaters take each Shift. It runs continuously through both Halves; it does not reset at the 2nd Half.
+The rule chosen at game setup that decides which four Skaters take each Shift. It runs continuously through both Halves; it does not reset at the 2nd Half. Two Skaters can trade spots in it partway through a Game; the trade holds for the rest of that Game.
 
 **Fixed Lines**:
 A Rotation where Skaters are split into Lines of four that alternate Shifts, with any extra Skaters as Floaters.

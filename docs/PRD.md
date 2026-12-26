@@ -58,6 +58,7 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 - **Rolling Order:** each Shift takes the next four kids in order, wrapping around. With 6 or more Skaters, nobody plays more than 2 Shifts in a row.
 - **Mid-game changes:**
   - **Swap for one Shift:** swap any kid in the On Ice or Next Shift group with a kid on the bench. This affects that Shift only.
+  - **Trade spots for the rest of the Game:** two kids swap Rotation spots (Line slots, the Floater, or Rolling Order positions), e.g. when lines change at puck drop. If one of them is On Ice, the current Shift is corrected too, so Goals and Shift counts credit the right kid. Earlier Shifts stay as recorded.
   - **Out of game:** a kid marked out (e.g. injured) is never put on the ice again. Their Rolling Order turn is skipped. An empty Fixed Lines slot goes to the bench kid with the fewest Shifts played.
   - **Undo:** undo the last Shift change.
 

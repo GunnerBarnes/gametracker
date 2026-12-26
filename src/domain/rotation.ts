@@ -116,3 +116,16 @@ export function actualEndSitters(game: Game, tail = 3): PlayerId[] {
   const last = new Set(game.shifts.slice(-tail).flatMap((s) => s.lineup))
   return skatersOf(game).filter((id) => !(id in game.out) && !last.has(id))
 }
+
+/** A kid's Rotation spot as a short label: A1–B4 or F for Fixed Lines, 1…n for Rolling Order. */
+export function spotLabel(rotation: Rotation, id: PlayerId): string | null {
+  if (rotation.kind === 'rolling') {
+    const i = rotation.order.indexOf(id)
+    return i < 0 ? null : String(i + 1)
+  }
+  if (rotation.floater === id) return 'F'
+  const a = rotation.a.indexOf(id)
+  if (a >= 0) return `A${a + 1}`
+  const b = rotation.b.indexOf(id)
+  return b >= 0 ? `B${b + 1}` : null
+}

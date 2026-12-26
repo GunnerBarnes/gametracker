@@ -83,6 +83,27 @@ export function swapNext(g: Game, off: PlayerId, on: PlayerId) {
   }
 }
 
+/**
+ * Two kids trade Rotation spots for the rest of the Game (e.g. the lines were changed at puck drop).
+ * The current Shift is corrected too, so goals and Shift counts credit the right kid from now on.
+ * Earlier Shifts stay as recorded.
+ */
+export function swapSpots(g: Game, x: PlayerId, y: PlayerId) {
+  const trade = (id: PlayerId | null) => (id === x ? y : id === y ? x : id)
+  const r = g.rotation
+  if (r.kind === 'fixed') {
+    r.a = r.a.map(trade)
+    r.b = r.b.map(trade)
+    r.floater = trade(r.floater)
+  } else {
+    r.order = r.order.map((id) => trade(id) as PlayerId)
+  }
+  const cur = g.shifts[g.shifts.length - 1]
+  if (cur) cur.lineup = cur.lineup.map((id) => trade(id) as PlayerId)
+  // A one-Shift swap queued for either kid no longer points at the right spot.
+  for (const [k, v] of Object.entries(g.nextSwaps)) if ([x, y].includes(k) || [x, y].includes(v)) delete g.nextSwaps[k]
+}
+
 /** Mark a kid out of the game from the next Shift on. */
 export function markOut(g: Game, id: PlayerId) {
   g.out[id] = g.shifts.length
