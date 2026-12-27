@@ -8,7 +8,7 @@ The coach of a U8 (Mite) team tracks goals and assists in a notebook during game
 
 ## Goal
 
-A phone app the coach keeps open on the bench for the whole **Game**. It records stats in as few taps as possible, shows who is on the ice and who goes out next, and produces rows to paste into the season sheet.
+A phone app the coach keeps open on the bench for the whole **Game**. It records stats in as few taps as possible, shows who is on the ice and who goes out next, and sends each finished Game to the season sheet.
 
 ## Users
 
@@ -26,8 +26,8 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 
 ### 1. Roster
 - Add, edit and remove players (jersey #, unique name).
-- Paste rows copied from the sheet's Roster tab to bulk-import.
-- Keep the roster in the same order as the sheet, because the Attendance export depends on it.
+- **Load roster from sheet** (with Sheet sync set up), or paste rows copied from the sheet's Roster tab.
+- Names must match the sheet's Roster tab exactly: Sheet sync matches kids by name. The copy-paste Attendance backup also relies on the same order.
 - Players who fill in from other teams are added to the season roster, the same as in the sheet.
 
 ### 2. Create a Game
@@ -85,7 +85,8 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 - **Editing:** any Goal's scorer, assists or team can be changed, or the Goal deleted.
 - **Game details** (Game #, date, opponent, Home/Away, location) can be edited after the Game. A new Game # counts as a first sync; rows synced under the old number stay in the sheet.
 - **Delete game**, with a confirmation. Rows already synced stay in the sheet.
-- **Copy for Sheets** buttons (tab-separated text, pasted at the first empty row):
+- **Sync to sheet**: see 7.
+- **Copy for Sheets (backup)** buttons (tab-separated text, pasted at the first empty row):
   - **Games:** `Game # | Date | Opponent | Home/Away | Location | Saves | Opp Saves` (columns A–G).
   - **Goals:** `Game # | Period (1st/2nd) | Team (Us/Them) | Scorer | Assist 1 | Assist 2 | Time` (columns A–G).
   - **Attendance:** one value per roster player in roster order: `1` (Skater), `G` (Goalie) or blank.
@@ -114,7 +115,7 @@ Every formula that referred to these tabs updated automatically. Pastes cover co
 
 ## Non-functional requirements
 - **Device:** iPhone Safari, installed as a home-screen web app (PWA).
-- **Offline:** works fully offline after the first load.
+- **Offline:** works fully offline after the first load, except Sheet sync, which needs signal.
 - **Tap targets:** at least 48px, high contrast, usable one-handed with gloves off.
 - **Hosting:** GitHub Pages from a public repo. The code contains no player data.
 

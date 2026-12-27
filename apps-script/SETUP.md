@@ -24,10 +24,17 @@ This adds a small script to the season sheet that Game Tracker sends finished ga
 1. Get the code to your iPhone (Universal Clipboard, or a note you delete afterwards: the code works like a password to the sheet).
 2. Open Game Tracker **from the home-screen icon** (it keeps its own data, separate from Safari), go to **Settings → Sheet sync**, paste the code, and tap **Connect**. It should say how many players are on the sheet's Roster tab.
 
+## Moving from a test copy to the real sheet
+1. Do steps 1–3 in the real sheet. It makes its own setup code; the copy's code won't work on it.
+2. In the app: **Settings → Sheet sync → Disconnect**, paste the real sheet's code, and tap **Connect**.
+3. The first sync of each game to the real sheet asks before replacing what's already there, even if that game was synced to the copy.
+4. Trash the copy in Drive. That also shuts down its script.
+
 ## Using it
 - **Summary → Sync to sheet** writes the Games row (A–G), the Goals rows (A–G) and the game's Attendance column. Formula columns are never touched.
 - Syncing again replaces that game's rows, so fix mistakes in the app and sync again. Edits made directly in the sheet for a synced game get overwritten.
 - The first time a game is synced, the app asks before replacing anything the sheet already has for that Game #.
+- Wrong Game #? **Summary → Edit details** changes it. Rows synced under the old number stay in the sheet: clear them by hand (clear cells, don't delete rows: formulas count Goals rows 2–400, and Games keeps its pre-filled Game #s).
 - If a name doesn't match the sheet's Roster tab, nothing is written and the app says which name. **Roster → Load roster from sheet** keeps names identical.
 
 ## If the script changes later

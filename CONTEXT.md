@@ -25,6 +25,10 @@ A shot stopped by a goalie, counted per Game for our Goalie and for the Opponent
 **Roster**:
 The season's list of players, each with a unique name and jersey number.
 
+**Season Sheet**:
+The Google Sheet holding the season's stats. Each finished Game is synced to it, identified by its Game #; syncing a Game again replaces that Game's rows.
+_Avoid_: Spreadsheet, export
+
 ## Game day
 
 **Dressed**:
