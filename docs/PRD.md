@@ -83,6 +83,8 @@ A phone app the coach keeps open on the bench for the whole **Game**. It records
 ### 6. Post-game summary
 - **Contents:** final score; Goals with Half and time; each kid's goals, assists and Shifts; Saves.
 - **Editing:** any Goal's scorer, assists or team can be changed, or the Goal deleted.
+- **Game details** (Game #, date, opponent, Home/Away, location) can be edited after the Game. A new Game # counts as a first sync; rows synced under the old number stay in the sheet.
+- **Delete game**, with a confirmation. Rows already synced stay in the sheet.
 - **Copy for Sheets** buttons (tab-separated text, pasted at the first empty row):
   - **Games:** `Game # | Date | Opponent | Home/Away | Location | Saves | Opp Saves` (columns A–G).
   - **Goals:** `Game # | Period (1st/2nd) | Team (Us/Them) | Scorer | Assist 1 | Assist 2 | Time` (columns A–G).

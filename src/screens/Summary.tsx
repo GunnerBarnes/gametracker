@@ -5,7 +5,7 @@ import * as act from '../domain/gameActions'
 import { shiftCounts, skatersOf } from '../domain/rotation'
 import { attendanceColumn, gamesRow, goalsRows } from '../domain/sheetExport'
 import type { Game, Goal, PlayerId } from '../domain/types'
-import { useAppState } from '../store'
+import { update, useAppState } from '../store'
 import { CopyButton, Sheet, playerMap, updateGame } from '../ui'
 import { SyncPanel } from './SheetSync'
 
@@ -13,6 +13,7 @@ export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
   const { roster } = useAppState()
   const players = playerMap(roster)
   const [editing, setEditing] = useState<Goal | null>(null)
+  const [editDetails, setEditDetails] = useState(false)
   const s = act.score(game)
   const counts = shiftCounts(game)
   const ours = game.goals.filter((g) => g.team === 'us')
@@ -33,6 +34,7 @@ export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
           <span style={{ color: 'var(--us)' }}>{s.us}</span> – <span style={{ color: 'var(--them)' }}>{s.them}</span>
         </div>
         <div className="small muted">{game.date} · {game.homeAway} · {game.location}</div>
+        <button className="link" onClick={() => setEditDetails(true)}>Edit details</button>
       </div>
 
       <h2>Goals · tap to edit</h2>
@@ -89,9 +91,21 @@ export default function Summary({ nav, game }: { nav: Nav; game: Game }) {
         <button className="block ghost" onClick={() => updateGame(game.id, (g) => { g.status = 'live' })}>
           Reopen game
         </button>
+        <button
+          className="block danger"
+          style={{ marginTop: 12 }}
+          onClick={() => {
+            if (!window.confirm(`Delete Game #${game.number} vs ${game.opponent} from this phone? This can't be undone. Rows already synced to the sheet stay there.`)) return
+            update((s) => { s.games = s.games.filter((g) => g.id !== game.id) })
+            nav({ name: 'home' })
+          }}
+        >
+          Delete game
+        </button>
       </div>
 
       {editing && <GoalEditor game={game} goal={editing} onClose={() => setEditing(null)} />}
+      {editDetails && <DetailsEditor game={game} onClose={() => setEditDetails(false)} />}
     </div>
   )
 }
@@ -152,6 +166,71 @@ export function GoalEditor({ game, goal, onClose }: { game: Game; goal: Goal; on
         </button>
         <button className="danger block" onClick={() => { updateGame(game.id, (g) => act.deleteGoal(g, goal.id)); onClose() }}>
           Delete goal
+        </button>
+      </div>
+    </Sheet>
+  )
+}
+
+/** Fix a finished Game's details, e.g. a Game # pushed up by a test game. */
+function DetailsEditor({ game, onClose }: { game: Game; onClose: () => void }) {
+  const { games } = useAppState()
+  const [d, setD] = useState({ number: String(game.number), date: game.date, opponent: game.opponent, homeAway: game.homeAway, location: game.location })
+  const number = Number(d.number)
+  const valid = Number.isInteger(number) && number >= 1 && d.opponent.trim() !== '' && d.date !== ''
+  const clash = games.find((g) => g.id !== game.id && g.number === number)
+  const renumbered = number !== game.number
+
+  return (
+    <Sheet title="Edit game details" onClose={onClose}>
+      <div className="stack">
+        <label className="field">
+          <span>Game #</span>
+          <input inputMode="numeric" value={d.number} onChange={(e) => setD({ ...d, number: e.target.value })} />
+        </label>
+        {clash && <p className="small" style={{ color: 'var(--them)' }}>Game #{number} is already used by the game vs {clash.opponent || '?'} on this phone.</p>}
+        {renumbered && game.syncedAt && (
+          <p className="small muted">
+            This game was synced as Game #{game.number}. The sheet keeps those rows: clear them there by hand. Syncing as #{number} will ask before replacing anything.
+          </p>
+        )}
+        <label className="field">
+          <span>Date</span>
+          <input type="date" value={d.date} onChange={(e) => setD({ ...d, date: e.target.value })} />
+        </label>
+        <label className="field">
+          <span>Opponent</span>
+          <input value={d.opponent} onChange={(e) => setD({ ...d, opponent: e.target.value })} />
+        </label>
+        <div className="seg">
+          {(['Home', 'Away'] as const).map((h) => (
+            <button key={h} className={d.homeAway === h ? 'on' : ''} onClick={() => setD({ ...d, homeAway: h })}>{h}</button>
+          ))}
+        </div>
+        <label className="field">
+          <span>Location</span>
+          <input value={d.location} onChange={(e) => setD({ ...d, location: e.target.value })} />
+        </label>
+        <button
+          className="primary block"
+          disabled={!valid}
+          onClick={() => {
+            updateGame(game.id, (g) => {
+              if (renumbered) {
+                // A different Game # is a different set of rows in the sheet: treat the next sync as a first sync.
+                delete g.syncedAt
+                delete g.syncedTo
+              }
+              g.number = number
+              g.date = d.date
+              g.opponent = d.opponent.trim()
+              g.homeAway = d.homeAway
+              g.location = d.location.trim()
+            })
+            onClose()
+          }}
+        >
+          Save
         </button>
       </div>
     </Sheet>
