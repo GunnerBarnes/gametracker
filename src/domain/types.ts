@@ -81,6 +81,8 @@ export interface Game {
   saves: Save[]
   /** Wall-clock ms of the last successful sync to the season sheet. */
   syncedAt?: number
+  /** Which sheet (its sync URL) that was. A sync to a different sheet counts as a first sync. */
+  syncedTo?: string
 }
 
 export interface Settings {

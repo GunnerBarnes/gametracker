@@ -96,7 +96,10 @@ export function SyncPanel({ game }: { game: Game }) {
     try {
       const r = await syncGame(cfg, syncPayload(game, roster), replace)
       if (r.ok) {
-        updateGame(game.id, (g) => { g.syncedAt = Date.now() })
+        updateGame(game.id, (g) => {
+          g.syncedAt = Date.now()
+          g.syncedTo = cfg.url
+        })
         setState({ kind: 'idle' })
       } else if ('conflict' in r) setState({ kind: 'conflict', ...r.conflict })
       else setState({ kind: 'error', text: r.error })
@@ -104,6 +107,8 @@ export function SyncPanel({ game }: { game: Game }) {
       setState({ kind: 'error', text: (e as Error).message })
     }
   }
+
+  const syncedHere = !!game.syncedAt && game.syncedTo === cfg.url
 
   if (state.kind === 'conflict') {
     const parts = [
@@ -125,12 +130,12 @@ export function SyncPanel({ game }: { game: Game }) {
 
   return (
     <div className="stack">
-      <button className="primary big block" disabled={state.kind === 'busy'} onClick={() => run(!!game.syncedAt)}>
-        {state.kind === 'busy' ? 'Syncing…' : game.syncedAt ? 'Sync again' : 'Sync to sheet'}
+      <button className="primary big block" disabled={state.kind === 'busy'} onClick={() => run(syncedHere)}>
+        {state.kind === 'busy' ? 'Syncing…' : syncedHere ? 'Sync again' : 'Sync to sheet'}
       </button>
       {state.kind === 'error' && <p className="small" style={{ color: 'var(--them)' }}>{state.text}</p>}
       <p className="small muted">
-        {game.syncedAt ? `Synced ${when(game.syncedAt)}. ` : 'Not synced yet. '}
+        {syncedHere ? `Synced ${when(game.syncedAt!)}. ` : game.syncedAt ? 'Not synced to this sheet yet. ' : 'Not synced yet. '}
         The app is the master copy: fix mistakes here and sync again; edits made in the sheet are overwritten.
       </p>
     </div>
